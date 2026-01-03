@@ -8,7 +8,7 @@ client = Client(
 
 @app.get("/")
 def home():
-    return {"Hello word"}
+    return {"Welcome to Ollama"}
 
 @app.post("/chat")
 def chat(
