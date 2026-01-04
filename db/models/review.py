@@ -8,7 +8,7 @@ class Review(Base):
     id = Column(Integer, primary_key=True)
     book_id = Column(Integer, ForeignKey("books.id"), nullable=False)
     user_id = Column(Integer, nullable=False)
-    review_text = Column(Text)
+    review_text = Column(String(255), nullable=False)
     rating = Column(Integer)
 
     book = relationship("Book", back_populates="reviews")

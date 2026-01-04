@@ -2,13 +2,14 @@ from sqlalchemy.future import select
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from fastapi import HTTPException
 from db.models.users import User
+from db.hash import Hash
 
 async def create_user(db, request):
     try:
         user = User(
             username=request.username,
             email=request.email,
-            password=request.password
+            password=Hash.bcrypt(request.password)
         )
         db.add(user)
         await db.commit()
@@ -40,6 +41,16 @@ async def get_user(db, id: int):
     except SQLAlchemyError as e:
         raise HTTPException(status_code=500, detail=f"Database error: {str(e)}")
 
+async def get_user_by_username(db, username: str):
+    try:
+        result = await db.execute(select(User).where(User.username == username))
+        user = result.scalar_one_or_none()
+        if not user:
+            raise HTTPException(status_code=404, detail=f"User {username} not found")
+        return user
+    except SQLAlchemyError as e:
+        raise HTTPException(status_code=500, detail=f"Database error: {str(e)}")
+        
 
 async def update_user(db, id: int, request):
     try:
