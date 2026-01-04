@@ -22,7 +22,6 @@ app.include_router(user_router.router)
 def index():
     return {"message": "Welcome to books Library"}
 
-# Base.metadata.create_all(bind=engine)
 
 
 

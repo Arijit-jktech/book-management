@@ -29,7 +29,7 @@ async def get_user(id: int, db: AsyncSession = Depends(get_db)):
     return await db_user.get_user(db, id)
 
 # Update User
-@router.post("/{id}/update")
+@router.put("/update/{id}",response_model=UserDisplay)
 async def update_user(
     id: int,
     request: UserBase,

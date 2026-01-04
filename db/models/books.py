@@ -10,7 +10,7 @@ class Book(Base):
     author = Column(String(255), nullable=False)
     genre = Column(String(100))
     year_published = Column(Integer)
-    summary = Column(Text)
+    summary = Column(String(255), nullable=False)
     reviews = relationship("Review", back_populates="book")
 
 
