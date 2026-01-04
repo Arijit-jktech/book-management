@@ -83,10 +83,10 @@ async def list_reviews(
 ):
     return await db_reviews.get_all_reviews(db, id)
 
-# Get Summary of a book by its ID.
+# Get Summary of a book by its Book id.
 @router.get("/{id}/summary",
         summary="Get Summary of a book by its ID.",
         description="This API Retrieve summary of a book by its ID.",
-        )#response_model=BookSummary)
+        )
 async def get_book(id: int, db: AsyncSession = Depends(get_db), current_user: UserBase = Depends(get_current_user)):
     return await db_books.get_summary(db, id)
