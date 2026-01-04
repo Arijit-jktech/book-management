@@ -5,11 +5,11 @@ from db.models.review import Review
 
 # Add a review for a book.
 
-async def add_review(db, book_id: int, request):
+async def add_review(db, book_id: int, request, current_user):
     try:
         review = Review(
             book_id = book_id,
-            user_id=1,   
+            user_id= current_user.id,   
             review_text = request.review_text,
             rating = request.rating
         )

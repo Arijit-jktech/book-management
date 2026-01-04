@@ -12,7 +12,7 @@ class UserDisplay(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class BookBase(BaseModel):
-    id : str
+    id : int
     title : str
     author : str
     genre : str
@@ -21,7 +21,7 @@ class BookBase(BaseModel):
 
 class ReviewBase(BaseModel):
     review_text : str
-    rating : int = Field(..., ge=0, le=10)
+    rating : int = Field(..., ge=0, le=5)
 
 class ReviewDisplay(BaseModel):
     id : int
