@@ -23,6 +23,11 @@ This document explains how to run the application locally for development.
 - Test model locally using interface provided by Open web UI
 
 ---
+## Build using docker image
+
+- Run this command and wait for container to be up : `docker-compose up --build`
+
+---
 ## Running code locally 
 
 ### 1. Clone the Repository
