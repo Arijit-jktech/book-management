@@ -21,9 +21,9 @@ app.include_router(generate_summary_router.router)
 @app.get("/",
         tags=['home'],
         summary="Home page",
-        description="This API shows all books")
+        description="This is home page")
 def index():
-    return {"message": "Welcome to books Library"}
+    return {"Message": "Welcome to books Library. FastAPI is running, kindly use URL for documents : http://localhost:8000/docs"}
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

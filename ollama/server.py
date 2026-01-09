@@ -1,7 +1,9 @@
 import json
 from fastapi import FastAPI, Body
 from ollama import Client
-
+"""
+    This code is for testing purpose.
+"""
 app = FastAPI()
 client = Client(
     host="http://localhost:11434"
